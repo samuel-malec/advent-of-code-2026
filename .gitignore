@@ -1,0 +1,7 @@
+build/
+compile_commands.json
+.cache/
+
+# Puzzle inputs (and examples) are not meant to be redistributed.
+inputs/
+tmp/
