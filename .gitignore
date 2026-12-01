@@ -5,3 +5,9 @@ compile_commands.json
 # Puzzle inputs (and examples) are not meant to be redistributed.
 inputs/
 tmp/
+# Executables (extensionless files in src/) and object/dep files
+/src/*
+!/src/*.*
+!/src/*/
+*.o
+*.d
