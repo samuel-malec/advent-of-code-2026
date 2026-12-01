@@ -33,12 +33,38 @@
 
 namespace aoc 
 {
-    // TODO: implement parsing utilities...
-    std::string read_input( std::string_view filename )
+    std::string read_file( std::string filename )
     {
-        return "";
+        std::ifstream file( filename );
+        if ( !file.is_open() )
+            throw std::runtime_error{ "cound not open file\n" };
+        
+        std::stringstream buffer;
+        buffer << file.rdbuf();
+        return buffer.str();
     }
 
-    std::vector< std::string_view > lines( std::string_view content );
-    
+    int64_t to_int( std::string_view sv )
+    {
+        int64_t value;
+        auto [ ptr, ec ] = std::from_chars( sv.data(), sv.data() + sv.size(), value );
+
+        if ( ec == std::errc() && ptr == sv.data() + sv.size() )
+            return value;
+        
+        throw std::runtime_error{ "invalid number" };
+    }
+
+    std::vector< std::string_view > split( std::string_view content, char delim )
+    {
+        std::vector< std::string_view > res{};
+        std::size_t curr = 0;
+        while ( curr != std::string_view::npos )
+        {
+            curr = content.find_first_of( delim );
+            res.push_back( content.substr( 0, curr ) );
+            content = content.substr( curr + 1, content.size() );
+        }
+        return res;
+    }
 };
