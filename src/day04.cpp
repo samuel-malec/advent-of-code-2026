@@ -3,8 +3,54 @@
 using namespace aoc;
 
 namespace {
-    int part1( std::string_view input );
-    int part2( std::string_view input );
+
+    bool valid( std::string_view line, int pattern )
+    {
+        std::vector< std::optional< char > > choices{};
+        for ( int i = 0; i < pattern; ++i )
+            choices.push_back( std::nullopt );
+
+        for ( int i = 0; i < line.size(); ++i )
+        {
+            if ( line[ i ] == '?' )
+                continue;
+
+            int pattern_idx = i % pattern;
+            auto opt = choices.at( pattern_idx );
+            if ( opt && *opt != line.at( i ) )
+                return false;
+            
+            choices[ pattern_idx ] = line[ i ];
+        }
+        
+        return true;
+    }
+
+    int cost( std::string_view line )
+    {
+        for ( int i = 1; i <= line.size(); ++i )
+        {
+            if ( valid( line, i ) )
+                return i;
+        }
+
+        assert( false && "should not reach here" );
+    }
+
+    int part1( std::string_view input )
+    {
+        const auto& lines = split( input, '\n' );
+        int res = 0;
+        for ( auto line : lines )
+            res += cost( line );
+        return res;
+    }
+
+    int part2( std::string_view input )
+    {
+        const auto& lines = split( input, '\n' );
+        return cost( join( lines, "" ) );
+    }
 
 }  // namespace
 

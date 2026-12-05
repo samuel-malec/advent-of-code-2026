@@ -67,4 +67,15 @@ namespace aoc
         }
         return res;
     }
+
+    std::string join( const std::vector< std::string_view > strings, std::string joiner )
+    {
+        std::ostringstream os;
+        for ( auto sub : strings )
+        {
+            os << std::string{ sub };
+            os << joiner;
+        }
+        return os.str();
+    }
 };
